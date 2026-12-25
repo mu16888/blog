@@ -154,6 +154,12 @@ copyright = "沐风 · AI办公与效率工具"
       search = false
       toc = true
 
+  # CloudBase 互动功能总开关（2026-12-25 降级：环境 mufeng-blog-d0g1cd76cd6d944e8 决定不续期）
+  # false = 文章页统计块/留资表单与页脚 PV/UV 全部不渲染，前端不再请求云函数；
+  # 若将来恢复 CloudBase 环境，把此处和 static/js/cloudbase-config.js 的 enabled 同时改回 true 即可。
+  [ params.cloudbase ]
+    enabled = false
+
   # 评论已启用：后端为 ZeroCat 托管的 Waline（零成本，免部署）
   # （waline 走 provider = "custom"，接入代码见 layouts/partials/custom/comments.html）
   [ params.comments ]

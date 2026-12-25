@@ -1,3 +1,6 @@
+{{/* 2026-12-25 降级：CloudBase 环境决定不续期，开关关闭时整个统计块/留资表单/脚本均不输出。
+     恢复方式：把 hugo.toml 的 [params.cloudbase].enabled 改回 true。 */}}
+{{- if site.Params.cloudbase.enabled -}}
 {{/* 统计 / 留资 / 登录墙 UI（挂在文章页评论区之前） */}}
 {{ $slug := .File.ContentBaseName }}
 <section class="mufeng-stats" data-slug="{{ $slug }}">
@@ -46,3 +49,4 @@
 </section>
 {{/* cloudbase-config.js 已由全站页脚 site-footer.html 统一加载，此处不再重复 */}}
 <script src="/js/cloudbase-stats.js?{{ partial "helpers/asset-version.html" "js/cloudbase-stats.js" }}" defer></script>
+{{- end -}}

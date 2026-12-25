@@ -10,6 +10,7 @@
 (function () {
   "use strict";
   var cfg = window.CLOUDBASE_CONFIG || {};
+  if (cfg.enabled === false) return; // 2026-12-25 降级：不续期，前端不再请求云函数
   var API_URL = cfg.apiUrl || "";
   if (!API_URL || API_URL.indexOf("PASTE_") === 0) return;
 

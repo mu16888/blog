@@ -3,9 +3,11 @@
          公众号码只在右上角「注册 / 登录」弹窗中展示，避免重复与不协调 -->
     <p>
         &copy; {{ now.Year }} {{ .Site.Title }}
-        {{ with .Site.Copyright }} - {{ . }}{{ end }}
     </p>
 
+    {{/* 2026-12-25 降级：CloudBase 环境不续期，关闭时页脚 PV/UV 与相关脚本全部不输出。
+         恢复方式：把 hugo.toml 的 [params.cloudbase].enabled 改回 true。 */}}
+    {{- if site.Params.cloudbase.enabled -}}
     <!-- 站点 PV / UV 统计（自建 CloudBase 通道，替代不稳定的第三方不蒜子；加载失败显示 0，不影响页面） -->
     <p class="site-footer__busuanzi">
         本站总访问 <span id="site-pv">0</span> 次
@@ -17,4 +19,5 @@
          现改为全站页脚统一提供；必须是普通脚本（不加 defer），以保证先于 defer 的 site-stats.js 执行。 */}}
     <script src="/js/cloudbase-config.js?{{ partial "helpers/asset-version.html" "js/cloudbase-config.js" }}"></script>
     <script src="/js/site-stats.js?{{ partial "helpers/asset-version.html" "js/site-stats.js" }}" defer></script>
+    {{- end -}}
 </footer>
